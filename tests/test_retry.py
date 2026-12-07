@@ -3,6 +3,12 @@ import pytest
 from ledgerlite.retry import RetryExhaustedError, run_with_retry
 
 
+@pytest.fixture(autouse=True)
+def no_real_sleep(monkeypatch):
+    delays = []
+    monkeypatch.setattr("ledgerlite.retry.time.sleep", delays.append)
+    return delays
+
 class FlakyFeed:
     def __init__(self, failures: int, exc_cls: type[BaseException] = ConnectionError) -> None:
         self.failures = failures
@@ -34,11 +40,13 @@ def test_recovers_on_fourth_attempt():
     assert feed.calls == 4
 
 
-def test_raises_after_exhaustion():
+
+def test_raises_after_exhaustion(no_real_sleep):
     feed = FlakyFeed(10)
     with pytest.raises(RetryExhaustedError):
         run_with_retry(feed)
     assert feed.calls == 4
+    assert no_real_sleep == [1.0, 2.0, 4.0]
 
 
 def test_ignores_unretried_exception():

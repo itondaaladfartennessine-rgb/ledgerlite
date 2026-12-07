@@ -26,9 +26,9 @@ def test_dedupe_empty():
     assert dedupe_entries([]) == []
 
 
-def test_dedupe_unseeded_random_batch():
+def test_dedupe_seeded_random_batch():
     # Unseeded random IDs collide frequently (~45% chance in 60 draws from 1..3000)
-    batch = [_make_item(random.randint(1, 3000)) for _ in range(60)]
+    batch = [_make_item(i) for i in random.Random(42).sample(range(1, 3001), 60)]
     assert len(dedupe_entries(batch)) == 60
 
 

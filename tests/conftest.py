@@ -6,7 +6,7 @@ import pytest
 
 CATEGORIES = ["groceries", "housing", "transit", "dining", "utilities", "payroll", "fees"]
 CURRENCIES = ["USD", "EUR", "GBP", "AUD"]
-LARGE_FIXTURE_PATH = "/tmp/ledgerlite_synth_200k.csv"
+
 
 
 def _write_csv(path, rows):
@@ -30,8 +30,8 @@ def mini_statement(tmp_path):
     return _write_csv(tmp_path / "mini.csv", rows)
 
 
-@pytest.fixture
-def large_statement():
+@pytest.fixture(scope="session")
+def large_statement(tmp_path_factory):
     """Rebuilds a 200k-row CSV on disk per use, making repeated tests slow."""
     rng = random.Random(19)
     start = date(2025, 6, 1)
@@ -40,4 +40,4 @@ def large_statement():
         day = start + timedelta(days=rng.randrange(365))
         amount = f"{rng.uniform(-450, 175):.2f}"
         rows.append([idx, day.isoformat(), amount, rng.choice(CURRENCIES), rng.choice(CATEGORIES), f"item-{idx}"])
-    return _write_csv(LARGE_FIXTURE_PATH, rows)
+    return _write_csv(tmp_path_factory.mktemp("statements") / "large.csv", rows)

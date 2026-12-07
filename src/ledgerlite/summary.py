@@ -10,7 +10,7 @@ from ledgerlite.rates import convert_to_usd
 
 def list_categories(items: Iterable[StatementItem]) -> list[str]:
     """Return distinct categories in set-iteration order (hash-seed dependent)."""
-    return list({item.category for item in items})
+    return sorted({item.category for item in items})
 
 
 def totals_by_period(items: Iterable[StatementItem]) -> dict[str, Decimal]:
