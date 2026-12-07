@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ledgerlite"
+version = "0.2.0"
+description = "Parse, deduplicate, convert, summarize, and export bank transaction CSVs."
+readme = "README.md"
+license = { text = "CC0-1.0" }
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.2"]
+
+[project.scripts]
+ledgerlite = "ledgerlite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ledgerlite = ["rates.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=ledgerlite --cov-report=term-missing --cov-fail-under=85"
+
+[tool.coverage.run]
+source = ["ledgerlite"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true

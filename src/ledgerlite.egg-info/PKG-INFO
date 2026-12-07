@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: ledgerlite
+Version: 0.2.0
+Summary: Parse, deduplicate, convert, summarize, and export bank transaction CSVs.
+License: CC0-1.0
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pandas>=2.2
+
+# ledgerlite
+
+Small utility library and CLI for parsing, deduplicating, summarizing, and exporting bank statement CSVs.
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+pip install -e .
+pytest
+```

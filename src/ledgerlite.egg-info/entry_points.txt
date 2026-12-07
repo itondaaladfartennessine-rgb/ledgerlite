@@ -1,0 +1,2 @@
+[console_scripts]
+ledgerlite = ledgerlite.cli:main
